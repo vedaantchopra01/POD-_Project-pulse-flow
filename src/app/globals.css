@@ -1,26 +1,225 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-medical-blue: #1A73E8;
+  --color-soft-sky: #E8F4FD;
+  --color-healing-teal: #00ACC1;
+  --color-success: #34A853;
+  --color-warning: #FBBC04;
+  --color-danger: #EA4335;
+  --color-neutral-bg: #F8FBFF;
+  --color-text-primary: #1C1C1E;
+  --color-text-secondary: #5F6368;
+  --color-white-cards: #FFFFFF;
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-nunito: var(--font-nunito);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --background: #F8FBFF;
+  --foreground: #1C1C1E;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* For visually impaired users, keeping contrast high. Simple inversion. */
+    --background: #121212;
+    --foreground: #F8FBFF;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+p,
+label,
+input,
+select {
+  line-height: 1.45 !important;
+}
+
+button,
+a {
+  line-height: 1.15 !important;
+}
+
+.aaa-hero-number {
+  font-size: clamp(1.8rem, 4vw, 3rem) !important;
+  line-height: 1 !important;
+  font-weight: 900 !important;
+}
+
+.aaa-action-text {
+  font-size: clamp(1.25rem, 2vw, 1.75rem) !important;
+  line-height: 1.15 !important;
+  font-weight: 900 !important;
+}
+
+.aaa-detail-text {
+  font-size: clamp(1rem, 1.4vw, 1.2rem) !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+}
+
+.aaa-helper-text {
+  font-size: clamp(0.95rem, 1.25vw, 1.1rem) !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+}
+
+/* Accessibility Variables and Styling */
+html {
+  transition: font-size 160ms ease;
+}
+
+html.theme-senior {
+  --background: #FFFDF7;
+  --foreground: #101214;
+  --color-neutral-bg: #FFFDF7;
+  --color-text-primary: #101214;
+  --color-text-secondary: #34383D;
+  --color-soft-sky: #DDF0FF;
+  --color-medical-blue: #005FCC;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #C02626;
+}
+
+html.theme-senior body {
+  background-color: var(--background);
+  color: var(--foreground);
+  letter-spacing: 0;
+}
+
+html.theme-senior button,
+html.theme-senior a,
+html.theme-senior input,
+html.theme-senior select {
+  min-height: 48px;
+}
+
+html.theme-high-contrast {
+  /* Extra Brightness & High Contrast Mode specially tailored */
+  --background: #FFFFFF;
+  /* Solid bright background */
+  --foreground: #000000;
+  /* Solid black text */
+  --color-neutral-bg: #FFFFFF;
+  --color-text-primary: #000000;
+  /* Max contrast on white */
+  --color-text-secondary: #000000;
+  /* Remove grey text */
+  --color-soft-sky: #E8F4FD;
+}
+
+html.theme-high-contrast body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-weight: 600;
+  /* Enhance readability slightly */
+}
+
+html.theme-high-contrast * {
+  border-color: #000000 !important;
+  /* Make borders super obvious if any */
+}
+
+html.theme-high-contrast .text-white {
+  color: #FFFFFF !important;
+}
+
+/* Dark Mode */
+html.theme-dark {
+  --background: #121212;
+  --foreground: #F8FBFF;
+  --color-neutral-bg: #1E1E1E;
+  --color-white-cards: #2A2A2A;
+  --color-soft-sky: #2A3B4C;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #D0D7DE;
+  --color-medical-blue: #4B9BFF;
+  --color-success: #4ADE80;
+  --color-warning: #FACC15;
+  --color-danger: #FF6B6B;
+  --color-healing-teal: #67E8F9;
+}
+html.theme-dark body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+html.theme-dark .bg-white,
+html.theme-dark .bg-neutral-100,
+html.theme-dark .bg-green-50,
+html.theme-dark .bg-red-50,
+html.theme-dark .bg-yellow-50,
+html.theme-dark .bg-cyan-50,
+html.theme-dark .bg-blue-100,
+html.theme-dark .bg-orange-100,
+html.theme-dark .bg-rose-100,
+html.theme-dark .bg-\[\#FFFAE8\],
+html.theme-dark .bg-\[\#FFF8E1\] {
+  background-color: var(--color-white-cards) !important;
+}
+
+html.theme-dark .border-neutral-200,
+html.theme-dark .border-soft-sky,
+html.theme-dark .border-transparent {
+  border-color: #3B4652 !important;
+}
+
+html.theme-dark .text-text-primary,
+html.theme-dark .text-neutral-900 {
+  color: var(--color-text-primary) !important;
+}
+
+html.theme-dark .text-text-secondary,
+html.theme-dark .placeholder\:text-text-secondary::placeholder {
+  color: var(--color-text-secondary) !important;
+}
+
+html.theme-dark input,
+html.theme-dark select,
+html.theme-dark textarea {
+  background-color: #1F2933 !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* Neon Mode */
+html.theme-neon {
+  --background: #09090E;
+  --foreground: #00FFCC;
+  --color-neutral-bg: #111116;
+  --color-white-cards: #1A1A24;
+  --color-soft-sky: #200052;
+  --color-text-primary: #00FFCC;
+  --color-text-secondary: #FF00FF;
+  --color-medical-blue: #00E5FF;
+  --color-healing-teal: #39FF14;
+  --color-success: #39FF14;
+  --color-warning: #FFEA00;
+  --color-danger: #FF003C;
+}
+html.theme-neon body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+html.theme-neon * {
+  border-color: #00E5FF !important;
+}
+
+.genz-glass {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(232, 244, 253, 0.86)),
+    radial-gradient(circle at top left, rgba(0, 172, 193, 0.25), transparent 34%);
+}
+
+html.theme-dark .genz-glass {
+  background:
+    linear-gradient(135deg, rgba(31, 41, 51, 0.96), rgba(20, 28, 36, 0.95)),
+    radial-gradient(circle at top left, rgba(75, 155, 255, 0.24), transparent 34%);
 }
